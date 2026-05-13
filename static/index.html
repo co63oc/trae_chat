@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>聊天室</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="login-screen" class="screen">
+        <div class="login-box">
+            <h1>欢迎来到聊天室</h1>
+            <input type="text" id="username-input" placeholder="请输入您的昵称" maxlength="20">
+            <button id="login-btn">进入聊天室</button>
+        </div>
+    </div>
+
+    <div id="chat-screen" class="screen hidden">
+        <div class="chat-container">
+            <div class="sidebar">
+                <h2>在线用户</h2>
+                <ul id="user-list"></ul>
+            </div>
+            <div class="main-area">
+                <div class="chat-header">
+                    <span id="current-user"></span>
+                </div>
+                <div class="messages-container" id="messages-container"></div>
+                <div class="controls">
+                    <button id="emoji-btn" class="control-btn">😊</button>
+                    <button id="gift-btn" class="control-btn">🎁</button>
+                    <label for="file-input" class="control-btn file-label">📎</label>
+                    <input type="file" id="file-input" style="display: none;">
+                </div>
+                <div class="emoji-picker" id="emoji-picker"></div>
+                <div class="gift-picker" id="gift-picker">
+                    <div class="gift-item" data-gift="clap">
+                        <span class="gift-icon">👏</span>
+                        <span class="gift-name">鼓掌</span>
+                    </div>
+                    <div class="gift-item" data-gift="flower">
+                        <span class="gift-icon">💐</span>
+                        <span class="gift-name">鲜花</span>
+                    </div>
+                    <div class="gift-item" data-gift="balloon">
+                        <span class="gift-icon">🎈</span>
+                        <span class="gift-name">气球</span>
+                    </div>
+                    <div class="gift-item" data-gift="like">
+                        <span class="gift-icon">👍</span>
+                        <span class="gift-name">点赞</span>
+                    </div>
+                    <div class="gift-item" data-gift="cake">
+                        <span class="gift-icon">🎂</span>
+                        <span class="gift-name">蛋糕</span>
+                    </div>
+                </div>
+                <div class="input-area">
+                    <textarea id="message-input" placeholder="输入消息..."></textarea>
+                    <button id="send-btn">发送</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="gift-animation" class="gift-animation hidden">
+        <div class="gift-content">
+            <div class="gift-big" id="gift-big"></div>
+            <div class="gift-from" id="gift-from"></div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
